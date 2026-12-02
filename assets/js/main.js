@@ -166,6 +166,54 @@
     build(); start();
   })();
 
+  /* ── EMPTIES PHOTO VIEWER (packaging page) ────────────────
+     "View N photos" buttons carry data-lb="GL001" and data-l="A,B,C".
+     One shared <dialog id="lb"> shows every supplied angle of that series.
+     Esc / Close / overlay-click close it; ← → keys and thumbnails switch photos. */
+  (() => {
+    const lb = $('#lb');
+    if (!lb) return;
+    const img = $('#lb-img'), th = $('#lb-th'), title = $('#lb-t');
+    let list = [], code = '', cur = 0, opener = null;
+
+    function show(i) {
+      cur = (i + list.length) % list.length;
+      img.src = `../assets/img/pk-${code}${list[cur]}.webp`;
+      img.alt = `Glen empty packaging ${code}, photo ${list[cur]} of ${list.length}`;
+      $$('button', th).forEach((b, j) => b.setAttribute('aria-current', j === cur ? 'true' : 'false'));
+    }
+    function open(seriesCode, letters, btn) {
+      code = seriesCode;
+      list = letters.split(',');
+      opener = btn;
+      title.textContent = `${code} — ${list.length} photo${list.length === 1 ? '' : 's'}`;
+      th.innerHTML = '';
+      list.forEach((L, j) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Photo ${L}`);
+        b.innerHTML = `<img src="../assets/img/pk-${code}${L}.webp" alt="" width="52" height="52" loading="lazy">`;
+        b.addEventListener('click', () => show(j));
+        th.appendChild(b);
+      });
+      show(0);
+      lb.showModal();
+    }
+    $$('[data-lb]').forEach(btn => {
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', () => open(btn.dataset.lb, btn.dataset.l, btn));
+    });
+    $('#lb-close').addEventListener('click', () => lb.close());
+    $('#lb-prev').addEventListener('click', () => show(cur - 1));
+    $('#lb-next').addEventListener('click', () => show(cur + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });   // overlay click
+    lb.addEventListener('close', () => { img.removeAttribute('src'); th.innerHTML = ''; if (opener) opener.focus(); });
+    lb.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') show(cur - 1);
+      if (e.key === 'ArrowRight') show(cur + 1);
+    });
+  })();
+
   /* ── CONTACT FORM ────────────────────────────────────────
      [FIX] The mockup showed "Message received" without sending anything. This version posts to
      the endpoint in the form's data-endpoint attribute and only shows success when the server

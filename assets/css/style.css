@@ -414,6 +414,52 @@ footer{background:var(--brown);color:var(--bg2)}
 @media(max-width:800px){.cert-card{flex:0 0 calc(50% - 10px)}}
 @media(max-width:560px){.cert-card{flex:1 1 100%}}
 
+/* ─── PORTFOLIO GRID (photography page) ──────────────
+   Square sources -> 1:1 tiles, nothing cropped. 3 / 2 / 2 like the product grid. */
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:2.25rem}
+.pf{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--white)}
+.pf img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block;transition:transform .35s}
+.pf:hover img{transform:scale(1.03)}
+/* landscape (4:3) portfolio tiles: same grid, no crop of the photo */
+.pf-wide img{aspect-ratio:4/3}
+@media(max-width:900px){.pf-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.pf-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+/* ─── Service pricing card (photography / shopify) ─── */
+.price-card{max-width:620px;margin:2.5rem auto 0;background:var(--white);border:1.5px solid rgba(98,61,44,.22);border-radius:var(--r);padding:2.5rem 2.25rem;text-align:center;box-shadow:0 10px 28px rgba(98,61,44,.12)}
+.price-amt{display:flex;align-items:baseline;justify-content:center;gap:.6rem;color:var(--brown)}
+.price-amt b{font-size:clamp(2.6rem,6vw,3.4rem);font-weight:800;letter-spacing:-.03em;line-height:1}
+.price-amt span{font-size:.9rem;font-weight:600;color:var(--brown2)}
+.price-inc{list-style:none;margin:1.75rem 0 0;padding:1.5rem 0 0;border-top:1px solid var(--line);text-align:left;display:grid;gap:.85rem}
+.price-inc li{position:relative;padding-left:1.6rem;font-size:.88rem;line-height:1.6;color:var(--brown2)}
+.price-inc li::before{content:'✓';position:absolute;left:0;top:0;color:var(--brown3);font-weight:700}
+.price-note{margin:1.25rem 0 0;font-size:.78rem;line-height:1.6;color:var(--brown3);text-align:left}
+.price-card .btn{margin-top:1.75rem}
+@media(max-width:600px){.price-card{padding:1.75rem 1.25rem}}
+.price-inc b{color:var(--brown);font-weight:700}
+.pf-ph{aspect-ratio:1/1;border:1.5px dashed var(--line);border-radius:var(--r);background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:var(--brown3);font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:1rem}
+/* ─── Packaging page: empties grid, finished-products tiles, photo viewer ─── */
+.prod-grid.empties{grid-template-columns:repeat(4,1fr);gap:18px}
+.empties .prod-img{background:#fff}
+.empties .prod-body{padding:.85rem 1rem 1rem}
+.empties .prod-body h3{margin-bottom:0}
+@media(max-width:900px){.prod-grid.empties{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.prod-grid.empties{grid-template-columns:repeat(2,1fr);gap:12px}}
+.ph-tile{aspect-ratio:4/3;border-radius:var(--r);border:1.5px dashed var(--brown3);background:linear-gradient(160deg,#FEF0E8,#FDE3D5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;color:var(--brown3);font-size:.75rem;font-weight:600;padding:1rem}
+.ph-tile span{font-size:1.6rem}
+.lb{border:0;border-radius:12px;padding:0;width:min(600px,94vw);max-height:94vh;overflow:auto;background:var(--white);color:var(--brown)}
+.lb::backdrop{background:rgba(40,24,16,.7)}
+.lb-stage{background:#fff}
+.lb-stage img{width:100%;height:auto;max-height:62vh;object-fit:contain}
+.lb-th{display:flex;gap:.5rem;padding:.6rem 1rem;overflow-x:auto;border-top:1px solid var(--line)}
+.lb-th button{flex:0 0 auto;border:2px solid transparent;border-radius:6px;overflow:hidden;background:#fff;padding:0}
+.lb-th button[aria-current=true]{border-color:var(--brown)}
+.lb-th img{width:52px;height:52px;object-fit:cover;display:block}
+.lb-bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.8rem 1rem;border-top:1px solid var(--line)}
+.lb-t{flex:1 1 100%;font-size:.8rem;font-weight:700}
+.lb-btn{padding:.45rem .95rem;border-radius:50px;border:1.5px solid var(--line);font-size:.75rem;font-weight:600;cursor:pointer}
+.lb-btn:hover{border-color:var(--brown3)}
+.lb-btn.dark{background:var(--brown);border-color:var(--brown);color:var(--bg2)}
+
 /* ─── CATEGORY PAGES (product ranges) ────────────────────────────────
    Opened from the six service cards. Banner + filter chips + product grid.
    Card count per row: 3 desktop / 2 tablet / 2 phone.
