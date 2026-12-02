@@ -446,7 +446,7 @@ footer{background:var(--brown);color:var(--bg2)}
 @media(max-width:600px){.prod-grid.empties{grid-template-columns:repeat(2,1fr);gap:12px}}
 .ph-tile{aspect-ratio:4/3;border-radius:var(--r);border:1.5px dashed var(--brown3);background:linear-gradient(160deg,#FEF0E8,#FDE3D5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;color:var(--brown3);font-size:.75rem;font-weight:600;padding:1rem}
 .ph-tile span{font-size:1.6rem}
-.lb{border:0;border-radius:12px;padding:0;width:min(600px,94vw);max-height:94vh;overflow:auto;background:var(--white);color:var(--brown)}
+.lb{margin:auto;border:0;border-radius:12px;padding:0;width:min(600px,94vw);max-height:94vh;overflow:auto;background:var(--white);color:var(--brown)}
 .lb::backdrop{background:rgba(40,24,16,.7)}
 .lb-stage{background:#fff}
 .lb-stage img{width:100%;height:auto;max-height:62vh;object-fit:contain}
@@ -459,6 +459,14 @@ footer{background:var(--brown);color:var(--bg2)}
 .lb-btn{padding:.45rem .95rem;border-radius:50px;border:1.5px solid var(--line);font-size:.75rem;font-weight:600;cursor:pointer}
 .lb-btn:hover{border-color:var(--brown3)}
 .lb-btn.dark{background:var(--brown);border-color:var(--brown);color:var(--bg2)}
+/* single-image mode (portfolio pop-up): wider frame, zoom cursor on the grid tiles */
+/* single-image mode (portfolio pop-up): photo only — no card chrome, no caption bar,
+   centered on the backdrop; click the photo / Esc / outside to close */
+.lb.lb-single{position:fixed;inset:0;margin:auto;width:fit-content;height:fit-content;max-width:94vw;max-height:92vh;background:transparent;border-radius:0;padding:0;overflow:visible}
+.lb-single .lb-stage{background:transparent}
+.lb-single .lb-stage img{width:auto;height:auto;max-width:92vw;max-height:88vh;cursor:zoom-out}
+.lb-single .lb-bar{display:none}
+.pf[data-full]{cursor:zoom-in}
 
 /* ─── CATEGORY PAGES (product ranges) ────────────────────────────────
    Opened from the six service cards. Banner + filter chips + product grid.

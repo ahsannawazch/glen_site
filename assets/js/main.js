@@ -166,14 +166,15 @@
     build(); start();
   })();
 
-  /* ── EMPTIES PHOTO VIEWER (packaging page) ────────────────
-     "View N photos" buttons carry data-lb="GL001" and data-l="A,B,C".
-     One shared <dialog id="lb"> shows every supplied angle of that series.
-     Esc / Close / overlay-click close it; ← → keys and thumbnails switch photos. */
+  /* ── PHOTO VIEWER (shared <dialog id="lb">) ───────────────
+     Two modes:
+     • packaging "View N photos" buttons: data-lb="GL001" data-l="A,B,C" → series with thumbnails
+     • portfolio figures: .pf[data-full] → single image, enlarged (no thumbnails) */
   (() => {
     const lb = $('#lb');
     if (!lb) return;
     const img = $('#lb-img'), th = $('#lb-th'), title = $('#lb-t');
+    const prev = $('#lb-prev'), next = $('#lb-next');
     let list = [], code = '', cur = 0, opener = null;
 
     function show(i) {
@@ -182,10 +183,12 @@
       img.alt = `Glen empty packaging ${code}, photo ${list[cur]} of ${list.length}`;
       $$('button', th).forEach((b, j) => b.setAttribute('aria-current', j === cur ? 'true' : 'false'));
     }
-    function open(seriesCode, letters, btn) {
+    function openSeries(seriesCode, letters, btn) {
       code = seriesCode;
       list = letters.split(',');
       opener = btn;
+      th.hidden = false; prev.hidden = false; next.hidden = false;
+      lb.classList.remove('lb-single');
       title.textContent = `${code} — ${list.length} photo${list.length === 1 ? '' : 's'}`;
       th.innerHTML = '';
       list.forEach((L, j) => {
@@ -199,18 +202,38 @@
       show(0);
       lb.showModal();
     }
+    function openSingle(src, caption) {
+      th.hidden = true; prev.hidden = true; next.hidden = true;
+      lb.classList.add('lb-single');
+      title.textContent = caption || '';
+      img.src = src;
+      img.alt = caption ? `${caption} — enlarged` : 'Portfolio photo, enlarged';
+      img.removeAttribute('aria-current');
+      lb.showModal();
+    }
     $$('[data-lb]').forEach(btn => {
       btn.setAttribute('aria-haspopup', 'dialog');
-      btn.addEventListener('click', () => open(btn.dataset.lb, btn.dataset.l, btn));
+      btn.addEventListener('click', () => openSeries(btn.dataset.lb, btn.dataset.l, btn));
+    });
+    $$('.pf[data-full]').forEach(fig => {
+      const go = () => openSingle(fig.dataset.full, fig.dataset.cap || '');
+      fig.setAttribute('role', 'button');
+      fig.setAttribute('tabindex', '0');
+      fig.setAttribute('aria-label', 'View photo enlarged');
+      fig.addEventListener('click', go);
+      fig.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
+      });
     });
     $('#lb-close').addEventListener('click', () => lb.close());
+    img.addEventListener('click', () => { if (lb.classList.contains('lb-single')) lb.close(); });   // click photo to dismiss (single mode)
     $('#lb-prev').addEventListener('click', () => show(cur - 1));
     $('#lb-next').addEventListener('click', () => show(cur + 1));
     lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });   // overlay click
     lb.addEventListener('close', () => { img.removeAttribute('src'); th.innerHTML = ''; if (opener) opener.focus(); });
     lb.addEventListener('keydown', e => {
-      if (e.key === 'ArrowLeft') show(cur - 1);
-      if (e.key === 'ArrowRight') show(cur + 1);
+      if (e.key === 'ArrowLeft' && !th.hidden) show(cur - 1);
+      if (e.key === 'ArrowRight' && !th.hidden) show(cur + 1);
     });
   })();
 

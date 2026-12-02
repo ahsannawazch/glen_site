@@ -102,9 +102,9 @@
     <h2 id="pf-h" class="line-head range-head rev">Our Portfolio</h2>
     <p class="rev" style="text-align:center;max-width:52ch;margin:1.25rem auto 0;font-size:.88rem;color:var(--brown2)">A look at our recent Shopify store projects.</p>
     <div class="pf-grid rev">
-      <figure class="pf pf-wide"><img src="../assets/img/sh-1.webp" alt="Glen skincare store shown on a laptop and phone" width="1200" height="900" loading="lazy" decoding="async"></figure>
-      <figure class="pf pf-wide"><img src="../assets/img/sh-2.webp" alt="Glen Shopify admin dashboard beside a packed Glen order box" width="1200" height="900" loading="lazy" decoding="async"></figure>
-      <figure class="pf pf-wide"><img src="../assets/img/sh-3.webp" alt="Glen storefront design on a laptop in a warm workspace" width="1200" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="pf pf-wide" data-full="../assets/img/sh-1.webp" data-cap="Glen skincare store shown on a laptop and phone"><img src="../assets/img/sh-1.webp" alt="Glen skincare store shown on a laptop and phone" width="1200" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="pf pf-wide" data-full="../assets/img/sh-2.webp" data-cap="Glen Shopify admin dashboard beside a packed Glen order box"><img src="../assets/img/sh-2.webp" alt="Glen Shopify admin dashboard beside a packed Glen order box" width="1200" height="900" loading="lazy" decoding="async"></figure>
+      <figure class="pf pf-wide" data-full="../assets/img/sh-3.webp" data-cap="Glen storefront design on a laptop in a warm workspace"><img src="../assets/img/sh-3.webp" alt="Glen storefront design on a laptop in a warm workspace" width="1200" height="900" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -122,6 +122,18 @@
     </div>
   </div>
 </section>
+
+<!-- ═══ PHOTO VIEWER (shared dialog; opened from the portfolio tiles) ═══ -->
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-th" id="lb-th"></div>
+  <div class="lb-bar">
+    <span class="lb-t" id="lb-t"></span>
+    <button type="button" class="lb-btn" id="lb-prev">← Prev</button>
+    <button type="button" class="lb-btn" id="lb-next">Next →</button>
+    <button type="button" class="lb-btn dark" id="lb-close">Close</button>
+  </div>
+</dialog>
 
 </main>
 
