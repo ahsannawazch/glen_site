@@ -9,7 +9,7 @@ skincare-line/, factory/, packaging/, certifications/   one static page each (in
 assets/css, js        styles and behaviour
 assets/img            optimised images (WebP, two sizes each), logos, favicons, share image
 assets/fonts          Inter (self-hosted, SIL OFL), so no Google Fonts request
-worker/               contact-form handler (Cloudflare Worker + Resend). Do NOT upload to Hostinger
+worker/               OBSOLETE contact-form handler (kept for reference). Do NOT deploy or upload
 robots.txt, sitemap.xml, .htaccess, favicon.ico
 ```
 
@@ -19,7 +19,7 @@ Preview locally: `python3 -m http.server 8000` in this folder, then open http://
 
 | # | Item | Where |
 |---|------|-------|
-| 1 | **Contact form is not connected.** Deploy `worker/` (below), then paste its URL into `data-endpoint=""` on `<form id="cform">`. Until then the form shows its error message (it never fakes success). | `index.html` |
+| 1 | **Contact form replaced (4 Dec 2026).** The on-page form and its Cloudflare Worker were dropped at the client's direction: every contact/quote CTA on all pages now opens the client's Google Form (new tab). Submissions land in the client's own Google Sheet. `worker/` is kept only for reference — do not deploy or upload it. WhatsApp (chat) and `mailto:` (email) links stay as their own channels. | all pages |
 | 2 | **Confirm the domain.** `glenprivatelabel.com` is assumed from the email address. It is used in canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml and `worker/wrangler.toml`. Search-and-replace if different. | several |
 | 3 | **Testimonials are final** — 18 real quotes from `testimonials.pdf` published verbatim. The other two supplied drafts were **dropped at the client's direction (2 Nov)**. No star ratings shown (the PDF has none). Portfolio spellings now match the client's PDF: Aylin Organics, Ecrin Cosmetics, Fleek Pure. | `index.html` |
 | 4 | **Claims status (2 Nov)**: "Pakistan's #1" and "6+ countries" — client confirmed keep as-is. Founding year — client left it open; the site keeps "Since 1984" until decided. "200+ Active Formulas" — restored per developer, still unconfirmed. Certifications still need scans/numbers. Stats are client-supplied: 1,500+ brands served, 1,000+ finished-product brands, 500+ bulk clients, 10,000 pcs/day, 250,000 pcs/month, 100 tons/month. "8 Services" vs "Six Product Categories" — **resolved**: hero bar now says 6 Services (client decision). | copy |
@@ -27,21 +27,19 @@ Preview locally: `python3 -m http.server 8000` in this folder, then open http://
 | 5b | **Certification badges placed but unverified.** The five supplied badges are in the **About collage** on the home page (DRAP in the wide box, ISO + PCSIR and GMP + Halal in the two lower boxes), with a **"Check Certification Details →"** button linking to the new **`/certifications/` page** (added 5 Nov: each badge with its issuing body / standard description, using only public facts about the bodies plus existing site copy). **Removed from the factory page on 5 Nov (client feedback: not needed there).** Badge wording ("ISO 9001:2015 Certified", "100% Halal Certified", "GMP Certified") is stronger than the old tags ("ISO-Grade", "GMP Compliant"). Still needed from the client for the page: certificate numbers, exact issuing bodies/registrars, scope, validity dates. | home page, certifications page |
 | 5c | **Sub-page text is the mockup's own copy, reused.** Each page has `DATA NEEDED` comments marking what the client must supply (specs, capacity, pack types, catalogue, permissions). | `skincare-line/`, `factory/`, `packaging/` |
 | 6 | **Permissions**: four third-party brands in Portfolio (Aylin, Ecrin, FleekPure, Cosmeze) and the Shopify logo in one image. | portfolio / services |
-| 7 | **No privacy policy / terms** yet, though the form collects personal data. | footer |
+| 7 | **No privacy policy / terms** yet. Enquiries are collected on the client's Google Form (Google's own privacy notice applies there), and WhatsApp/email remain direct channels — a site privacy page is still advised before launch. | footer |
 | 8 | Share image (`og-image.jpg`) and favicons were generated from the logo/hero; ask the designers for proper ones. | assets/img |
-| 9 | Phone/WhatsApp `+92 300 123 4567` was kept as the client confirmed it is real; send a test message before launch. | several |
+| 9 | Phone/WhatsApp `+92 308 7238187` — real number confirmed by the client on 4 Dec 2026 (`03087238187`). Send a test message before launch. | several |
 | 10 | Analytics not installed. | |
 | 11 | `.htaccess` is untested on the client's plan. Try it on a staging subdomain first, delete it if it causes a 500 error. | `.htaccess` |
 
-## Contact form (Cloudflare Worker + Resend, both free at this volume)
+## Contact handling (current, 4 Dec 2026)
 
-1. Resend: create an account, verify the sending domain (adds DNS records), create an API key.
-2. In `worker/`: `npx wrangler login`, edit the three variables in `wrangler.toml`, then
-   `npx wrangler secret put RESEND_API_KEY` and `npx wrangler deploy`.
-3. Put the resulting `https://….workers.dev` URL in `data-endpoint` on the form.
-4. Submit a real enquiry from the live site and check it arrives, and that Reply goes to the visitor.
+The on-page form was removed at the client's direction. Every contact/quote CTA opens the client's **Google Form** in a new tab:
+`https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform`
+Submissions land in the client's own Google Sheet and the client can edit the form themselves. The home "Contact" section is now an info block (location, WhatsApp, email, hours) with one "Open the Contact Form" button.
 
-The worker only accepts requests from `ALLOWED_ORIGINS`, drops bot submissions (hidden field, too-fast submit), blocks header injection, and sends plain text only.
+`worker/` (Cloudflare Worker + Resend) was the old self-hosted form receiver, never deployed. Kept for reference only — do not deploy or upload it.
 
 ## Changes from the mockup
 

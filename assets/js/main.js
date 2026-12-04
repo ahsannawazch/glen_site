@@ -237,53 +237,6 @@
     });
   })();
 
-  /* ── CONTACT FORM ────────────────────────────────────────
-     [FIX] The mockup showed "Message received" without sending anything. This version posts to
-     the endpoint in the form's data-endpoint attribute and only shows success when the server
-     says OK. With no endpoint configured it shows the error message instead of faking success. */
-  (() => {
-    const form = $('#cform');
-    if (!form) return;
-    const ok = $('#form-ok'), err = $('#form-err'), btn = $('button[type="submit"]', form);
-    const loadedAt = Date.now();
-
-    function fail(reason) {
-      if (reason) console.warn('[contact form]', reason);
-      err.hidden = false;
-      btn.disabled = false; btn.textContent = btn.dataset.label;
-    }
-    btn.dataset.label = btn.textContent;
-
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      err.hidden = true;
-      if (!form.reportValidity()) return;
-
-      const data = Object.fromEntries(new FormData(form).entries());
-      data.elapsed_ms = Date.now() - loadedAt;
-      data.page = location.href;
-
-      // Honeypot filled in → almost certainly a bot. Pretend it worked and send nothing.
-      if (data.website) { form.hidden = true; ok.hidden = false; return; }
-
-      const endpoint = form.dataset.endpoint;
-      if (!endpoint) return fail('No endpoint set. Add the form handler URL to data-endpoint on #cform.');
-
-      btn.disabled = true; btn.textContent = 'Sending…';
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        form.hidden = true; ok.hidden = false; ok.focus();
-      } catch (ex) {
-        fail(ex.message);
-      }
-    });
-  })();
-
   /* ── FOOTER YEAR ─────────────────────────────────────── */
   const yr = $('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
