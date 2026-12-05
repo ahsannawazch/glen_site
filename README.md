@@ -1,65 +1,76 @@
 # Glen Private Label Service: website
 
-Static site (HTML + CSS + vanilla JS, no build step). Built from `glen-final.html` with the client's supplied images.
-Upload the contents of this folder (not the folder itself) to `public_html` on Hostinger.
+Static site (HTML + CSS + vanilla JS, no build step). Built from the client's approved mockup using the client's supplied images and data.
+Repo: https://github.com/ahsannawazch/glen_site.git (branch `main`). Review demo: `https://glen-site-deployment.netlify.app` (client-managed; redeploy after changes).
+For launch: upload the contents of this folder (not the folder itself) to `public_html` on Hostinger.
 
 ```
-index.html            the home page
-skincare-line/, factory/, packaging/, certifications/   one static page each (index.html); the first three open from the hero tiles
-assets/css, js        styles and behaviour
-assets/img            optimised images (WebP, two sizes each), logos, favicons, share image
-assets/fonts          Inter (self-hosted, SIL OFL), so no Google Fonts request
-worker/               OBSOLETE contact-form handler (kept for reference). Do NOT deploy or upload
+index.html                          home page
+skincare-line/ factory/ packaging/ certifications/   one static page each; the first three open from the hero tiles
+skincare/ haircare/ body-care/      product-category pages (packshots + per-product Enquire CTAs)
+photography/ shopify/               service pages: banner → pricing card → portfolio
+assets/css, js                      single shared stylesheet + behaviour
+assets/img                          optimised images (WebP, two sizes each), logos, favicons, share image
+assets/fonts                        Inter (self-hosted, SIL OFL) — no Google Fonts request
+worker/                             OBSOLETE contact-form handler (kept for reference only). Do NOT deploy or upload
 robots.txt, sitemap.xml, .htaccess, favicon.ico
 ```
 
 Preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
 
-**Cache-busting (needed since 4 Dec):** pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`. **Whenever `style.css` or `main.js` changes, bump the `?v=` value in all 10 `index.html` files** (search-and-replace) — otherwise returning visitors, especially in the WhatsApp in-app browser, keep seeing the old cached copy. Background: the client's iPhone WhatsApp browser served a stale stylesheet on 4 Dec, breaking the pricing card and banner on otherwise-current pages.
+## State of the site (5 Dec 2026)
+
+- **10 pages**, all sharing one stylesheet and one script. Footer copyright year is automatic (JS writes the visitor's current year into `#yr` on load).
+- **Contact = WhatsApp + Google Form only** (client decision, 5 Dec — email removed as a channel). Every Contact / Get a Quote / Enquire CTA opens the client's Google Form in a new tab:
+  `https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform`
+  Submissions land in the client's own Google Sheet and the client can edit the form themselves. There is **no on-site form and no `mailto:`/Email Us link anywhere**. The home Contact section is an info block (location, WhatsApp, office hours) with one "Open the Contact Form" button. The `email` field in the home JSON-LD stays (invisible, SEO only).
+- **WhatsApp on every page**: `wa.me/923087238187` (+92 308 7238187 — real number confirmed by the client on 4 Dec 2026), including the floating green button.
+- **Photo viewers** (one shared native `<dialog>` per page): portfolio photos on /photography (32) and /shopify (3) pop up centered on click — pure zoom, no chrome, click photo / Esc / backdrop to close. Packaging empties open a series viewer with thumbnails and Prev/Next. The home page has no viewer.
+- **Packaging page**: 27 empty-container series (GL001–GL029, minus GL027/028) with cover shot per series, chip filter (Droppers / Pumps & Bottles / Tubes / Jars), and a 6-angle photo viewer per series. "Finished Products with Boxes" currently shows the **first three boxed shots from the photography portfolio (pf-01, pf-04, pf-13) as interim content** — swap in dedicated photos when the client supplies them.
+- **Home page**: hero tiles open /skincare-line/ (deliberate — the old page stays, client wants it reachable from the top), /factory/ and /packaging/. The "Why Choose Glen" grid and the "State-of-the-Art Production Facility" section were **removed on 4 Dec (client direction, landing page only)** — the factory page keeps its own versions. The Stats Strip stays; its cell reads **"200 pcs MOQ"** (was "200+ Active Formulas").
+- **Factory page**: the "What We Make" Skincare Line card links to `/skincare/` — this ONE link was changed deliberately (4 Dec); every other reference to `/skincare-line/` (home hero tile, footers) is intentional and untouched.
+- **/skincare/**: 41 real-photo product cards, no placeholders; the Makeup Fixer card is hidden until its packshot arrives.
+
+## Cache-busting (needed since 4 Dec)
+
+Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`. **Whenever `style.css` or `main.js` changes, bump the `?v=` value in all 10 `index.html` files** (search-and-replace) — otherwise returning visitors, especially in the WhatsApp in-app browser, keep seeing the old cached copy. Background: the client's iPhone WhatsApp browser served a stale stylesheet on 4 Dec, breaking the pricing card and banner on otherwise-current pages. (Amazon, Google and Shopify do the same thing with content-hashed filenames; `?v=` is the no-build-step equivalent.)
 
 ## Before launch (open items)
 
 | # | Item | Where |
 |---|------|-------|
-| 1 | **Contact form replaced (4 Dec 2026).** The on-page form and its Cloudflare Worker were dropped at the client's direction: every contact/quote CTA on all pages now opens the client's Google Form (new tab). Submissions land in the client's own Google Sheet. `worker/` is kept only for reference — do not deploy or upload it. **Email dropped as a channel (5 Dec 2026):** no `mailto:`/Email Us links remain anywhere; contact is accepted only via WhatsApp and the Google Form. The `email` field in the home JSON-LD stays (SEO data only). | all pages |
-| 2 | **Confirm the domain.** `glenprivatelabel.com` is assumed from the email address. It is used in canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml and `worker/wrangler.toml`. Search-and-replace if different. | several |
-| 3 | **Testimonials are final** — 18 real quotes from `testimonials.pdf` published verbatim. The other two supplied drafts were **dropped at the client's direction (2 Nov)**. No star ratings shown (the PDF has none). Portfolio spellings now match the client's PDF: Aylin Organics, Ecrin Cosmetics, Fleek Pure. | `index.html` |
-| 4 | **Claims status (2 Nov)**: "Pakistan's #1" and "6+ countries" — client confirmed keep as-is. Founding year — client left it open; the site keeps "Since 1984" until decided. "200+ Active Formulas" — **changed to "200 pcs MOQ" at the client's direction (4 Dec 2026)**. Certifications still need scans/numbers. Stats are client-supplied: 1,500+ brands served, 1,000+ finished-product brands, 500+ bulk clients, 10,000 pcs/day, 250,000 pcs/month, 100 tons/month. "8 Services" vs "Six Product Categories" — **resolved**: hero bar now says 6 Services (client decision). | copy |
-| 5 | **Several photos look AI-generated** (factory, lab, shop-window renders). The certificate-wall and office photos — removed in Oct — were **re-added on 5 Nov at the client's insistence**, now in their own **"The Glen Office"** block on the factory page (not under "On the Production Floor"). The office sign reads "Since 1966" against the page's 1984, accepted for now, to be resolved. Factory-page image captions were removed on 5 Nov (client request); real photos are still better for a factory page. | sub-pages |
-| 5b | **Certification badges placed but unverified.** The five supplied badges are in the **About collage** on the home page (DRAP in the wide box, ISO + PCSIR and GMP + Halal in the two lower boxes), with a **"Check Certification Details →"** button linking to the new **`/certifications/` page** (added 5 Nov: each badge with its issuing body / standard description, using only public facts about the bodies plus existing site copy). **Removed from the factory page on 5 Nov (client feedback: not needed there).** Badge wording ("ISO 9001:2015 Certified", "100% Halal Certified", "GMP Certified") is stronger than the old tags ("ISO-Grade", "GMP Compliant"). Still needed from the client for the page: certificate numbers, exact issuing bodies/registrars, scope, validity dates. | home page, certifications page |
-| 5c | **Sub-page text is the mockup's own copy, reused.** Each page has `DATA NEEDED` comments marking what the client must supply (specs, capacity, pack types, catalogue, permissions). | `skincare-line/`, `factory/`, `packaging/` |
-| 6 | **Permissions**: four third-party brands in Portfolio (Aylin, Ecrin, FleekPure, Cosmeze) and the Shopify logo in one image. | portfolio / services |
-| 7 | **No privacy policy / terms** yet. Enquiries are collected on the client's Google Form (Google's own privacy notice applies there), and WhatsApp/email remain direct channels — a site privacy page is still advised before launch. | footer |
-| 8 | Share image (`og-image.jpg`) and favicons were generated from the logo/hero; ask the designers for proper ones. | assets/img |
-| 9 | Phone/WhatsApp `+92 308 7238187` — real number confirmed by the client on 4 Dec 2026 (`03087238187`). Send a test message before launch. | several |
-| 10 | Analytics not installed. | |
-| 11 | `.htaccess` is untested on the client's plan. Try it on a staging subdomain first, delete it if it causes a 500 error. | `.htaccess` |
-| 12 | **Home sections removed at the client's direction (4 Dec 2026):** the "Why Choose Glen" grid ("The Difference Is in the Details") and the "State-of-the-Art Production Facility" block — **landing page only**; the factory page keeps its own versions. The Stats Strip below stays; its "200+ Active Formulas" cell now reads "200 pcs MOQ". | `index.html` |
+| 1 | **Confirm the domain.** `glenprivatelabel.com` is assumed from the email address. Used in canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml. Search-and-replace if different. | several |
+| 2 | **Founding year unresolved** — client left it open; the site keeps "Since 1984" (the office sign says 1966). The Stats Strip says "40+ Years in Business"; adjust both if the year is ever decided. | home, several |
+| 3 | **Certifications**: badge wording is live ("ISO 9001:2015 Certified", "100% Halal Certified", "GMP Certified"); the /certifications/ page still needs scans, certificate numbers, exact issuing bodies/registrars, scope, validity dates. | certifications page |
+| 4 | **No privacy policy / terms** yet. Enquiries are collected on the client's Google Form (Google's own privacy notice applies there); a site privacy page is still advised before launch. | footer |
+| 5 | **Permissions**: third-party brands shown — Aylin Organics, Ecrin Cosmetics, Fleek Pure, Cosmeze (home portfolio) and ZIVI, LA'FAME, Zyvora, WELLOX, MDOTM (photography portfolio + packaging interim photos), plus the Shopify logo in one image. All supplied by the client; written permission on file is worth confirming. | portfolio / services / packaging |
+| 6 | Share image (`og-image.jpg`) and favicons were generated from the logo/hero; ask the designers for proper ones. | assets/img |
+| 7 | Send a test WhatsApp message to +92 308 7238187 before launch. | several |
+| 8 | Analytics not installed. | |
+| 9 | `.htaccess` is untested on the client's plan. Try it on a staging subdomain first, delete it if it causes a 500 error. | `.htaccess` |
+| 10 | Makeup Fixer packshot — when it arrives, re-add the card as the last Toners & Fixers item on /skincare/. | skincare page |
+| 11 | Real category icons for the skincare/haircare/body-care service tiles are still emoji placeholders. | category pages |
+| 12 | Sub-page `DATA NEEDED` comments mark everything the client must still supply (specs, capacity, pack types, catalogue). | sub-pages |
 
-## Contact handling (current, 4 Dec 2026)
+## Design & behaviour notes
 
-The on-page form was removed at the client's direction. Every contact/quote CTA opens the client's **Google Form** in a new tab:
-`https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform`
-Submissions land in the client's own Google Sheet and the client can edit the form themselves. The home "Contact" section is now an info block (location, WhatsApp, email, hours) with one "Open the Contact Form" button.
+- **Hero tiles**: at rest the labels look exactly as in the mockup (faint capitals on the gradient); on hover/keyboard focus a solid chip with an arrow appears; click/tap opens the page. `.htaccess` blocks `README.md` and `worker/` from being served.
+- **Banner system** (sub-pages): full-bleed gradient band with breadcrumb, hidden `banner-copy` on desktop, visible heading on ≤600px; `<picture>` swaps to a 900×600 right-anchored 3:2 mobile crop with `fetchpriority=high`.
+- **Pricing cards** (photography/shopify): white pop-out card on peach — 1.5px border, soft shadow, centered price + ✓ list; data from the client's PDFs.
+- **Empties grid** (packaging): 4 / 3 / 2 columns; chip filter reuses the tap-again-to-show-all pattern.
+- **Images**: photos 800×800 WebP (q82), banners native WebP + 900×600 mobile crops, everything below the fold lazy-loaded with explicit dimensions (no CLS).
+- **Accessibility**: keyboard focus styles, skip link, ARIA for menu/FAQ/carousel/viewer, reduced-motion support.
 
-`worker/` (Cloudflare Worker + Resend) was the old self-hosted form receiver, never deployed. Kept for reference only — do not deploy or upload it.
+## Changelog (condensed)
 
-## Changes from the mockup
+- **5 Dec 2026** — Email removed as a contact channel: home contact section line + "Email Us" footer links on all 10 pages. Contact = WhatsApp + Google Form only. README rewritten to final state.
+- **4 Dec (evening)** — Cache-busting `?v=20261204` on all pages (stale-stylesheet fix for the WhatsApp in-app browser); packaging "Finished Products with Boxes" placeholders → pf-01/04/13.
+- **4 Dec (morning)** — WhatsApp number confirmed (+92 308 7238187) everywhere incl. SEO block; every contact CTA → Google Form; home form (never connected) replaced by an enquiry card; dead form JS/CSS removed.
+- **4 Dec** — Landing page: "Why Choose Glen" grid + "State-of-the-Art Production Facility" removed (home only); Stats Strip "200+ Active Formulas" → "200 pcs MOQ".
+- **3–4 Dec** — Photography + Shopify pages rebuilt on the client PDFs (banner → pricing card → portfolio); pricing card pop-out style; photo pop-up viewers added; packaging page built (27 empties, series viewer, chip filter, finished-products placeholders); factory "What We Make" Skincare card → /skincare/ (single link — no site-wide change); Makeup Fixer placeholder removed from /skincare/.
+- **5 Nov** — /certifications/ page added; badges re-placed in the About collage; "The Glen Office" block on the factory page; factory image captions removed.
+- **25 Oct** — Hero tiles wired to the first three sub-pages; nav / mobile menu / footer / sitemap wiring; pages are plain static HTML (copy a folder to add one).
+- **Oct–Nov** — Testimonials finalized: 18 real quotes from `testimonials.pdf` verbatim, 2 drafts dropped at the client's direction, no star ratings (the PDF has none). Home portfolio → four real brands: Aylin Organics, Ecrin Cosmetics, Fleek Pure, Cosmeze. Small-text colours darkened to meet WCAG AA (old light brown was 2.9:1 on peach). SEO tags + structured data, self-hosted font, lazy-loaded responsive images.
+- Earlier bug fixes from the mockup build: form submit flow, hamburger icon, ticker loop, testimonial carousel on phones, hero spacing, phone-menu button contrast, dead service-card links, automatic copyright year.
 
-**Bugs fixed:** form stayed visible after submit; hamburger icon never fully became an X; ticker jumped when looping; testimonials 4 and 5 unreachable on phones (carousel now sized from the layout, with swipe); double gap above hero; "Get a Quote" button in the phone menu had invisible text; service-card links were dead (they now jump to the form with that category chosen); copyright year now automatic.
-
-**Added:** working form submit with validation and error states; keyboard focus styles, skip link, ARIA for menu/FAQ/carousel, form labels; reduced-motion support; SEO tags and structured data; lazy-loaded responsive images; self-hosted font.
-
-**Pages (added 25 Oct)**
-- The three hero tiles are placeholders again, as in the mockup, and each now links to its own page: `skincare-line/`, `factory/`, `packaging/`. The About collage is back to the mockup's placeholders too.
-- Tile behaviour: at rest the labels look exactly as in the mockup (faint capitals on the gradient). On hover, or keyboard focus, a solid chip with an arrow appears; clicking or tapping opens the page. `.htaccess` blocks `README.md` and `worker/` so internal notes are not served if uploaded.
-- Each page: breadcrumb, header with photo, content from the mockup's copy, gallery, links to the other two pages, quote button. Quote buttons open the home-page form with the category chosen (`/?category=Skincare#contact`).
-- Footer links point to the pages; sitemap lists them. Nav and mobile menu links go to the home-page sections.
-- Pages are plain static HTML (no build step). To add a fourth page, copy one folder and edit it.
-
-**Content changes you should know about**
-- Portfolio: six invented projects became the four real brands supplied. Filters changed to All / Skincare / Body Care / Hair Removal (categories inferred from the product labels, so correct them if needed). 2×2 grid.
-- Form category list gained Packaging & Labeling, Product Photography and Shopify Store Setup, to match the service cards.
-- Small text colours darkened slightly to meet WCAG AA contrast (the original light brown was 2.9:1 on peach).
-
-Left as the client wrote it: all headline claims, counts ("Six Product Categories" vs "8 Services"), FAQ answers.
+**Left as the client wrote it:** all headline claims and counts, FAQ answers.
