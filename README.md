@@ -15,11 +15,13 @@ robots.txt, sitemap.xml, .htaccess, favicon.ico
 
 Preview locally: `python3 -m http.server 8000` in this folder, then open http://localhost:8000.
 
+**Cache-busting (needed since 4 Dec):** pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`. **Whenever `style.css` or `main.js` changes, bump the `?v=` value in all 10 `index.html` files** (search-and-replace) — otherwise returning visitors, especially in the WhatsApp in-app browser, keep seeing the old cached copy. Background: the client's iPhone WhatsApp browser served a stale stylesheet on 4 Dec, breaking the pricing card and banner on otherwise-current pages.
+
 ## Before launch (open items)
 
 | # | Item | Where |
 |---|------|-------|
-| 1 | **Contact form replaced (4 Dec 2026).** The on-page form and its Cloudflare Worker were dropped at the client's direction: every contact/quote CTA on all pages now opens the client's Google Form (new tab). Submissions land in the client's own Google Sheet. `worker/` is kept only for reference — do not deploy or upload it. WhatsApp (chat) and `mailto:` (email) links stay as their own channels. | all pages |
+| 1 | **Contact form replaced (4 Dec 2026).** The on-page form and its Cloudflare Worker were dropped at the client's direction: every contact/quote CTA on all pages now opens the client's Google Form (new tab). Submissions land in the client's own Google Sheet. `worker/` is kept only for reference — do not deploy or upload it. **Email dropped as a channel (5 Dec 2026):** no `mailto:`/Email Us links remain anywhere; contact is accepted only via WhatsApp and the Google Form. The `email` field in the home JSON-LD stays (SEO data only). | all pages |
 | 2 | **Confirm the domain.** `glenprivatelabel.com` is assumed from the email address. It is used in canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml and `worker/wrangler.toml`. Search-and-replace if different. | several |
 | 3 | **Testimonials are final** — 18 real quotes from `testimonials.pdf` published verbatim. The other two supplied drafts were **dropped at the client's direction (2 Nov)**. No star ratings shown (the PDF has none). Portfolio spellings now match the client's PDF: Aylin Organics, Ecrin Cosmetics, Fleek Pure. | `index.html` |
 | 4 | **Claims status (2 Nov)**: "Pakistan's #1" and "6+ countries" — client confirmed keep as-is. Founding year — client left it open; the site keeps "Since 1984" until decided. "200+ Active Formulas" — **changed to "200 pcs MOQ" at the client's direction (4 Dec 2026)**. Certifications still need scans/numbers. Stats are client-supplied: 1,500+ brands served, 1,000+ finished-product brands, 500+ bulk clients, 10,000 pcs/day, 250,000 pcs/month, 100 tons/month. "8 Services" vs "Six Product Categories" — **resolved**: hero bar now says 6 Services (client decision). | copy |

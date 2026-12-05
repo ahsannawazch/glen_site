@@ -410,8 +410,6 @@ footer{background:var(--brown);color:var(--bg2)}
 .empties .prod-body h3{margin-bottom:0}
 @media(max-width:900px){.prod-grid.empties{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.prod-grid.empties{grid-template-columns:repeat(2,1fr);gap:12px}}
-.ph-tile{aspect-ratio:4/3;border-radius:var(--r);border:1.5px dashed var(--brown3);background:linear-gradient(160deg,#FEF0E8,#FDE3D5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;color:var(--brown3);font-size:.75rem;font-weight:600;padding:1rem}
-.ph-tile span{font-size:1.6rem}
 .lb{margin:auto;border:0;border-radius:12px;padding:0;width:min(600px,94vw);max-height:94vh;overflow:auto;background:var(--white);color:var(--brown)}
 .lb::backdrop{background:rgba(40,24,16,.7)}
 .lb-stage{background:#fff}
