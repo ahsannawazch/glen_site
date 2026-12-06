@@ -63,6 +63,7 @@ Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`.
 
 ## Changelog (condensed)
 
+- **6 Dec** — Mobile banner crops regenerated on five pages (photography, skincare, haircare, body-care, shopify): the old crops sliced through the banners' burned-in headlines, leaving letter fragments on phones. New crops start past the text; desktop banners untouched (`<picture>` serves them by window width). Mobile `<source>` URLs bumped with `?v=20261206` so phones fetch the new files. Packaging's mobile crop was already clean.
 - **5 Dec 2026** — Email removed as a contact channel: home contact section line + "Email Us" footer links on all 10 pages. Contact = WhatsApp + Google Form only. README rewritten to final state.
 - **4 Dec (evening)** — Cache-busting `?v=20261204` on all pages (stale-stylesheet fix for the WhatsApp in-app browser); packaging "Finished Products with Boxes" placeholders → pf-01/04/13.
 - **4 Dec (morning)** — WhatsApp number confirmed (+92 308 7238187) everywhere incl. SEO block; every contact CTA → Google Form; home form (never connected) replaced by an enquiry card; dead form JS/CSS removed.
