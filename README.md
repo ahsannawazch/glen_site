@@ -39,7 +39,7 @@ Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`.
 
 | # | Item | Where |
 |---|------|-------|
-| 1 | **Confirm the domain.** `glenprivatelabel.com` is assumed from the email address. Used in canonical, Open Graph, JSON-LD, robots.txt, sitemap.xml. Search-and-replace if different. | several |
+| 1 | **Domain confirmed: `glenservice.com`** (client, 8 Dec 2026) — replaced the assumed `glenprivatelabel.com` everywhere: canonical + Open Graph + JSON-LD on all 10 pages, sitemap.xml, robots.txt (40 references swept). Registered at an external registrar; listed under **External domains** in the client's Hostinger account. The JSON-LD `email` field was removed — email is no longer a contact channel and no live `info@glenservice.com` address is confirmed. | several |
 | 2 | **Founding year unresolved** — client left it open; the site keeps "Since 1984" (the office sign says 1966). The Stats Strip says "40+ Years in Business"; adjust both if the year is ever decided. | home, several |
 | 3 | **Certifications**: badge wording is live ("ISO 9001:2015 Certified", "100% Halal Certified", "GMP Certified"); the /certifications/ page still needs scans, certificate numbers, exact issuing bodies/registrars, scope, validity dates. | certifications page |
 | 4 | **No privacy policy / terms** yet. Enquiries are collected on the client's Google Form (Google's own privacy notice applies there); a site privacy page is still advised before launch. | footer |
@@ -63,6 +63,7 @@ Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`.
 
 ## Changelog (condensed)
 
+- **8 Dec** — Domain confirmed: **`glenservice.com`** (registered at an external registrar, listed as an External domain in the client's Hostinger account — `glenprivatelabel.com` was only ever an assumption). 40 SEO references swept to the new domain across 12 files; the home JSON-LD `email` field removed. Pending at the host: `glenservice.com` still needs to be attached to the hosting account's website (A-record/connection) before the site appears on it.
 - **6 Dec** — Mobile banner crops regenerated on five pages (photography, skincare, haircare, body-care, shopify): the old crops sliced through the banners' burned-in headlines, leaving letter fragments on phones. New crops start past the text; desktop banners untouched (`<picture>` serves them by window width). Mobile `<source>` URLs bumped with `?v=20261206` so phones fetch the new files. Packaging's mobile crop was already clean.
 - **5 Dec 2026** — Email removed as a contact channel: home contact section line + "Email Us" footer links on all 10 pages. Contact = WhatsApp + Google Form only. README rewritten to final state.
 - **4 Dec (evening)** — Cache-busting `?v=20261204` on all pages (stale-stylesheet fix for the WhatsApp in-app browser); packaging "Finished Products with Boxes" placeholders → pf-01/04/13.
