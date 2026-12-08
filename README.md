@@ -63,6 +63,8 @@ Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`.
 
 ## Changelog (condensed)
 
+- **9 Dec** — Client copy tweaks: MOQ 500 → **200 units** (home FAQ, skincare-line facts, three meta descriptions); production time 4–8 → **4–5 weeks** (home FAQ, factory facts, skincare-line facts); custom-formulation timeline 10–14 → **3–10 weeks** (home FAQ, skincare-line facts); Shopify FAQ answer trimmed of the "SEO-optimized descriptions" and "payment gateway setup" claims.
+
 - **8 Dec** — Domain confirmed: **`glenservice.com`** (registered at an external registrar, listed as an External domain in the client's Hostinger account — `glenprivatelabel.com` was only ever an assumption). 40 SEO references swept to the new domain across 12 files; the home JSON-LD `email` field removed. Pending at the host: `glenservice.com` still needs to be attached to the hosting account's website (A-record/connection) before the site appears on it.
 - **6 Dec** — Mobile banner crops regenerated on five pages (photography, skincare, haircare, body-care, shopify): the old crops sliced through the banners' burned-in headlines, leaving letter fragments on phones. New crops start past the text; desktop banners untouched (`<picture>` serves them by window width). Mobile `<source>` URLs bumped with `?v=20261206` so phones fetch the new files. Packaging's mobile crop was already clean.
 - **5 Dec 2026** — Email removed as a contact channel: home contact section line + "Email Us" footer links on all 10 pages. Contact = WhatsApp + Google Form only. README rewritten to final state.
