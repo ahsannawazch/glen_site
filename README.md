@@ -63,6 +63,8 @@ Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`.
 
 ## Changelog (condensed)
 
+- **13 Dec** — **Blog feature added.** WordPress (Hostinger auto-install, theme Ipsum, branded peach/brown/Inter, buttons fixed via global styles, no plugins beyond LiteSpeed) lives at **`/blog/`** — installed and configured on the client's hosting, outside this repo. This repo: "Blog" links added to the header nav, mobile menu and footer of all 10 pages (pointing to `/blog/`). Old WordPress (pre-8 Dec) retired in `wp-retired-12-2026/` + DB dump; its posts are to be re-imported into the new blog. Client takes over as site admin (no separate editor role). **Deferred request (13 Dec):** a Contact page + price cards on the pages that don't have them.
+
 - **9 Dec** — Client copy tweaks: MOQ 500 → **200 units** (home FAQ, skincare-line facts, three meta descriptions); production time 4–8 → **4–5 weeks** (home FAQ, factory facts, skincare-line facts); custom-formulation timeline 10–14 → **3–10 weeks** (home FAQ, skincare-line facts); Shopify FAQ answer trimmed of the "SEO-optimized descriptions" and "payment gateway setup" claims.
 
 - **8 Dec** — Domain confirmed: **`glenservice.com`** (registered at an external registrar, listed as an External domain in the client's Hostinger account — `glenprivatelabel.com` was only ever an assumption). 40 SEO references swept to the new domain across 12 files; the home JSON-LD `email` field removed. Pending at the host: `glenservice.com` still needs to be attached to the hosting account's website (A-record/connection) before the site appears on it.
