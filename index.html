@@ -28,6 +28,21 @@
 
 <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v=20261204">
+<style>
+/* Launch packages strip (home only) */
+.pk-strip{background:linear-gradient(100deg,rgba(75,46,33,.95) 25%,rgba(75,46,33,.72) 60%,rgba(75,46,33,.28)),url("assets/img/packages-hero.webp") right center/cover no-repeat}
+.pk-strip .label{color:var(--accent)}
+.pk-strip h2{color:var(--bg2)}
+.pk-strip p{color:var(--on-brown);max-width:44ch}
+.pk-copy{max-width:620px}
+.pk-chips{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem}
+.pk-chip{display:flex;flex-direction:column;gap:.1rem;background:rgba(253,227,213,.12);border:1px solid rgba(253,227,213,.35);border-radius:14px;padding:.8rem 1.2rem;text-decoration:none;transition:background .2s ease,border-color .2s ease}
+.pk-chip span{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--on-brown)}
+.pk-chip strong{color:var(--bg2);font-size:1.05rem}
+.pk-chip:hover{background:rgba(253,227,213,.22);border-color:var(--accent)}
+@media(prefers-reduced-motion:reduce){.pk-chip{transition:none}}
+.pk-strip .cta-btns{justify-content:flex-start;margin-top:2rem}
+</style>
 <script>document.documentElement.classList.add('js')</script>
 
 <script type="application/ld+json">
@@ -62,10 +77,11 @@
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#services">Services</a>
+      <a href="/packages/">Packages</a>
       <a href="#process">Process</a>
       <a href="#portfolio">Portfolio</a>
       <a href="certifications/">Certifications</a>
-      <a href="/blog/">Blog</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform" target="_blank" rel="noopener">Contact</a>
+      <a href="/blog/">Blog</a><a href="/contact/">Contact</a>
     </div>
     <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform" target="_blank" rel="noopener" class="btn btn-light btn-sm nav-cta">Get a Quote</a>
     <button class="ham" id="ham" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu">
@@ -76,11 +92,12 @@
 <div id="mmenu">
   <a href="#about">About</a>
   <a href="#services">Services</a>
+      <a href="/packages/">Packages</a>
   <a href="#process">Process</a>
   <a href="#portfolio">Portfolio</a>
   <a href="certifications/">Certifications</a>
   <a href="#faq">FAQ</a>
-  <a href="/blog/">Blog</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform" target="_blank" rel="noopener">Contact</a>
+  <a href="/blog/">Blog</a><a href="/contact/">Contact</a>
   <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform" target="_blank" rel="noopener" class="btn btn-light">Get a Quote</a>
 </div>
 </header>
@@ -329,7 +346,28 @@
   </div>
 </section>
 
-<!-- ═══════ 11  TESTIMONIALS ═══════ -->
+<!-- ═══════ 11  LAUNCH PACKAGES STRIP ═══════ -->
+<section class="section pk-strip" aria-labelledby="pk-strip-h">
+  <div class="wrap">
+    <div class="pk-strip-in rev">
+      <div class="pk-copy">
+        <span class="label">Launch Packages</span>
+        <h2 id="pk-strip-h">Three Ways to<br>Launch Your Brand</h2>
+        <p>Manufactured products, branding, packaging, photography, and business setup — one-time setup and handover, full control from day one.</p>
+        <div class="pk-chips">
+          <a href="/packages/#starter" class="pk-chip"><span>Starter</span><strong>Rs. 250,000</strong></a>
+          <a href="/packages/#brand-launch" class="pk-chip"><span>Brand Launch</span><strong>Rs. 475,000</strong></a>
+          <a href="/packages/#complete" class="pk-chip"><span>Complete</span><strong>Rs. 999,000</strong></a>
+        </div>
+        <div class="cta-btns">
+          <a href="/packages/" class="btn btn-light">View Packages →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ 12  TESTIMONIALS ═══════ -->
 <!-- Testimonials supplied by the client (testimonials.pdf, 2 Nov 2026), published verbatim.
      The PDF gives no star ratings, so none are shown. Two other supplied quotes were dropped at the client's direction (2 Nov). -->
 <section class="section s-peach" aria-labelledby="testi-h">
@@ -591,16 +629,18 @@
       </nav>
       <nav class="foot-col" aria-label="Company">
         <h2>Company</h2>
+        <a href="/packages/">Launch Packages</a>
         <a href="#about">About Glen</a>
         <a href="factory/">Our Factory</a>
         <a href="certifications/">Our Certifications</a>
         <a href="#process">Our Process</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#faq">FAQ</a>
-        <a href="/blog/">Blog</a><a href="https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform" target="_blank" rel="noopener">Contact</a>
+        <a href="/blog/">Blog</a>
       </nav>
       <div class="foot-col">
         <h2>Contact</h2>
+        <a href="/contact/">Contact</a>
         <a href="https://wa.me/923087238187" target="_blank" rel="noopener">WhatsApp Us</a>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSdqZcY3AtLDk4FbHFNiDhSgZ7Zgy_2eLoJmvkb4oqnjzLqktA/viewform" target="_blank" rel="noopener">Get a Quote</a>
       </div>
