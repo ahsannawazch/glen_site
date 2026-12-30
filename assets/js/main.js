@@ -238,31 +238,17 @@
   })();
 
   /* ── HERO VIDEO (home) ───────────────────────────────────
-     Tap anywhere on the hero copy (or the Play chip) to play the factory clip with sound.
-     Button links are excluded; when the clip ends, the layer closes and the plain hero returns. */
+     Silent, endless loop behind the hero copy. The autoplay/muted attributes handle it;
+     this is a safety net for browsers that hold autoplay until a gesture (iOS Low Power
+     Mode, Android Data Saver): retry when frames are ready and on first interaction. */
   (() => {
-    const copy = $('.hero-copy');
-    const vid = copy && $('.hero-video', copy);
-    if (!copy || !vid) return;
-    const open = () => {
-      if (copy.classList.contains('is-open')) return;
-      copy.classList.add('is-open');
-      vid.currentTime = 0;
-      const p = vid.play();
-      if (p && p.catch) p.catch(() => copy.classList.remove('is-open'));   // playback blocked -> fall back
-    };
-    const close = () => {
-      copy.classList.remove('is-open');
-      vid.pause();
-      vid.currentTime = 0;
-    };
-    copy.addEventListener('click', e => {
-      if (e.target.closest('a')) return;               // "Start Your Brand" / "See Services" keep working
-      if (copy.classList.contains('is-open')) return;  // let it finish; Esc closes early
-      open();
-    });
-    vid.addEventListener('ended', close);
-    copy.addEventListener('keydown', e => { if (e.key === 'Escape' && copy.classList.contains('is-open')) close(); });
+    const vid = $('.hero-video');
+    if (!vid || reduceMotion) return;
+    vid.muted = true;                                   // as a property too — older Safari quirk
+    const tryPlay = () => { if (vid.paused) vid.play().catch(() => {}); };
+    if (vid.readyState >= 2) tryPlay();
+    vid.addEventListener('loadeddata', tryPlay);
+    addEventListener('pointerdown', tryPlay, { passive: true });
   })();
 
   /* ── FOOTER YEAR ─────────────────────────────────────── */
