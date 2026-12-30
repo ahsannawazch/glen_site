@@ -238,17 +238,19 @@
   })();
 
   /* ── HERO VIDEO (home) ───────────────────────────────────
-     Silent, endless loop behind the hero copy. The attributes autoplay it, but two real
-     cases hold it back: (a) Safari decides autoplay eligibility while the media load
-     algorithm runs, so muted is set as a property and the load restarted; (b) iOS Low
-     Power Mode / Android Data Saver defer playback until a gesture — hence the retries. */
+     Silent, endless loop behind the hero copy — the client wants it playing whenever the
+     page is visible, so there is no reduced-motion opt-out here. muted is set as a property
+     AND the media load is restarted, so engines that decide autoplay eligibility during the
+     load (Firefox, Safari) re-run it with muted applied. The retries cover cases where the
+     browser still holds playback (strict Firefox site permission, iOS Low Power Mode,
+     Android Data Saver): first tap starts the loop. */
   (() => {
     const vid = $('.hero-video');
-    if (!vid || reduceMotion) return;
+    if (!vid) return;
     vid.muted = true;
     vid.defaultMuted = true;
     const tryPlay = () => { if (vid.paused) vid.play().catch(() => {}); };
-    if (vid.readyState === 0) vid.load();            // (re)start the load with muted applied
+    vid.load();                                      // fresh load with muted applied -> autoplay re-evaluated
     tryPlay();
     ['loadeddata', 'canplay', 'playing'].forEach(ev => vid.addEventListener(ev, tryPlay));
     document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
