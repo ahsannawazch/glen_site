@@ -238,17 +238,23 @@
   })();
 
   /* ── HERO VIDEO (home) ───────────────────────────────────
-     Silent, endless loop behind the hero copy. The autoplay/muted attributes handle it;
-     this is a safety net for browsers that hold autoplay until a gesture (iOS Low Power
-     Mode, Android Data Saver): retry when frames are ready and on first interaction. */
+     Silent, endless loop behind the hero copy. The attributes autoplay it, but two real
+     cases hold it back: (a) Safari decides autoplay eligibility while the media load
+     algorithm runs, so muted is set as a property and the load restarted; (b) iOS Low
+     Power Mode / Android Data Saver defer playback until a gesture — hence the retries. */
   (() => {
     const vid = $('.hero-video');
     if (!vid || reduceMotion) return;
-    vid.muted = true;                                   // as a property too — older Safari quirk
+    vid.muted = true;
+    vid.defaultMuted = true;
     const tryPlay = () => { if (vid.paused) vid.play().catch(() => {}); };
-    if (vid.readyState >= 2) tryPlay();
-    vid.addEventListener('loadeddata', tryPlay);
+    if (vid.readyState === 0) vid.load();            // (re)start the load with muted applied
+    tryPlay();
+    ['loadeddata', 'canplay', 'playing'].forEach(ev => vid.addEventListener(ev, tryPlay));
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
     addEventListener('pointerdown', tryPlay, { passive: true });
+    let tries = 0;
+    const timer = setInterval(() => { tryPlay(); if (!vid.paused || ++tries > 12) clearInterval(timer); }, 500);
   })();
 
   /* ── FOOTER YEAR ─────────────────────────────────────── */
