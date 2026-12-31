@@ -49,6 +49,13 @@
 .hero-copy .hero-video{z-index:0}
 .hero-copy .hero-video-shade{z-index:1;background:rgba(50,30,20,.55)}
 .hero-copy .label,.hero-copy h1,.hero-copy p,.hero-copy .hero-btns{position:relative;z-index:2}
+
+/* Full-bleed hero on mobile (A2, client request 31 Dec): video block AND photo tiles run to
+   the screen edges; text keeps its padding. Desktop (>800px) is untouched. */
+@media(max-width:800px){
+  #hero .wrap{padding-inline:0}
+  .hero-copy{padding-inline:24px}
+}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 
