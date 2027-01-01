@@ -541,3 +541,14 @@ footer{background:var(--brown);color:var(--bg2)}
 .exp-btn-line:hover{background:var(--bg)}
 @media(max-width:700px){.exp-stack{flex-direction:column;align-items:stretch}.exp-btn{width:100%;justify-content:center}}
 .banner-slot img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ─── Mobile overflow hardening (1 Jan; client report: "yellow line" right edge / brown strip) ───
+   The stats grid and hero-bar tracks could not shrink below their min-content (~182px per
+   cell), pushing pages ~38px wider than narrow phones (scrollWidth 398 vs 360) — the browser
+   then panned sideways, showing the peach body background as a strip. minmax(0,1fr) lets the
+   tracks shrink (long labels wrap instead); overflow-x:clip guarantees no sideways pan at all.
+   Mobile only (≤800px, same breakpoint as the full-bleed hero) — desktop untouched. */
+@media(max-width:800px){
+  html,body{overflow-x:hidden;overflow-x:clip}
+  .stats-row,.hero-bar{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

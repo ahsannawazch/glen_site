@@ -33,7 +33,7 @@ Preview locally: `python3 -m http.server 8000` in this folder, then open http://
 
 ## Cache-busting (needed since 4 Dec)
 
-Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`. **Whenever `style.css` or `main.js` changes, bump the `?v=` value in all 10 `index.html` files** (search-and-replace) — otherwise returning visitors, especially in the WhatsApp in-app browser, keep seeing the old cached copy. Background: the client's iPhone WhatsApp browser served a stale stylesheet on 4 Dec, breaking the pricing card and banner on otherwise-current pages. (Amazon, Google and Shopify do the same thing with content-hashed filenames; `?v=` is the no-build-step equivalent.)
+Pages load `assets/css/style.css?v=20270101` and `assets/js/main.js?v=20270101`. **Whenever `style.css` or `main.js` changes, bump the `?v=` value in all 12 `index.html` files** (search-and-replace) — otherwise returning visitors, especially in the WhatsApp in-app browser, keep seeing the old cached copy. Background: the client's iPhone WhatsApp browser served a stale stylesheet on 4 Dec, breaking the pricing card and banner on otherwise-current pages. (Amazon, Google and Shopify do the same thing with content-hashed filenames; `?v=` is the no-build-step equivalent.)
 
 ## Before launch (open items)
 
@@ -62,6 +62,8 @@ Pages load `assets/css/style.css?v=20261204` and `assets/js/main.js?v=20261204`.
 - **Accessibility**: keyboard focus styles, skip link, ARIA for menu/FAQ/carousel/viewer, reduced-motion support.
 
 ## Changelog (condensed)
+
+- **1 Jan (night)** — **Mobile horizontal-overflow fixed** (client report: "yellow line" on the iPhone's right edge + brown strip / left-clipped content on some Androids — reproduced on an Oppo A5s: `scrollWidth` 398 vs viewport 360, i.e. the page was 38px too wide and the browser panned sideways into the peach body background). Culprit: the stats strip's grid tracks (and hero-bar's, same pattern) couldn't shrink below their min-content (~182px per cell — "1,500+" + cell padding), so at phone widths the grid overflowed its 312px content box. Fix, **mobile only (≤800px)**: `minmax(0,1fr)` tracks for `.stats-row`/`.hero-bar` (long labels wrap instead of pushing the page wider; between 700–800px the stats strip now goes 2-column like ≤700px did) + `overflow-x:clip` (with `hidden` fallback) on `html/body` so no phone can ever pan sideways or show a background strip again. Desktop (>800px) untouched. Shared CSS changed → `?v=` bumped to `20270101` on all 12 pages (CSS + JS together). Had been lurking before the hero video; the video just made the client inspect the edges.
 
 - **1 Jan** — **Category-tile click now scrolls to the products (all three category pages):** the client wanted the /skincare/ tiles (Serums, Face Washes, …) to glide down to the "Finished Products" grid after filtering, like an anchor jump. Done via a declarative opt-in: `data-scroll="#products"` on the chip/tile grid, handled in the shared filter block in `main.js` with smooth scrolling that collapses to instant under reduced motion. Rolled out to `/skincare/`, `/haircare/` and `/body-care/` (`main.js` bumped to `?v=20270101` on those pages only — the additive code is inert without the attribute). `/packaging/` left out: its chips sit directly above the empties grid, so there is nothing to scroll.
 
