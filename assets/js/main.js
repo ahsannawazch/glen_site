@@ -95,6 +95,13 @@
     $$('.prod').forEach(item => {
       item.hidden = !(f === 'all' || (item.dataset.cat || '').split(' ').includes(f));
     });
+    // Pages can opt in with data-scroll="#target" on the chip grid (skincare first, 1 Jan):
+    // after filtering, glide down to the products like an anchor jump would.
+    const scroller = btn.closest('[data-scroll]');
+    if (scroller) {
+      const target = $(scroller.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
   }));
 
   /* ── SERVICE CARD LINKS → contact form with category pre-selected ── */
